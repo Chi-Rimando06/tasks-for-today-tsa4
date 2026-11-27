@@ -1,52 +1,63 @@
 <x-app-layout>
-    <div style="max-width: 700px; margin: 40px auto; padding: 20px;">
+    <div class="tfa-page">
         <h1>Create Task</h1>
 
-        @if ($errors->any())
-        <ul style="color: red;">
-            @foreach ($errors->all() as $error)
-            <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-        @endif
+        <div class="tfa-card task-card">
+            @if ($errors->any())
+            <div class="form-errors">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+            @endif
 
-        <form method="POST" action="{{ route('tasks.store') }}">
-            @csrf
+            <form
+                method="POST"
+                action="{{ route('tasks.store') }}"
+                class="task-form">
+                @csrf
 
-            <p>
-                <label>Title</label><br>
-                <input type="text" name="title" value="{{ old('title') }}" required>
-            </p>
+                <label for="title">Title</label>
+                <input
+                    id="title"
+                    type="text"
+                    name="title"
+                    value="{{ old('title') }}"
+                    required>
 
-            <p>
-                <label>Description</label><br>
-                <textarea name="description">{{ old('description') }}</textarea>
-            </p>
+                <label for="description">Description</label>
+                <textarea
+                    id="description"
+                    name="description"
+                    rows="5">{{ old('description') }}</textarea>
 
-            <p>
-                <label>Status</label><br>
-                <select name="status" required>
+                <label for="status">Status</label>
+                <select id="status" name="status" required>
                     <option value="pending">Pending</option>
                     <option value="in_progress">In Progress</option>
                     <option value="done">Done</option>
                 </select>
-            </p>
 
-            <p>
-                <label>Priority</label><br>
-                <select name="priority" required>
+                <label for="priority">Priority</label>
+                <select id="priority" name="priority" required>
                     <option value="low">Low</option>
                     <option value="medium" selected>Medium</option>
                     <option value="high">High</option>
                 </select>
-            </p>
 
-            <p>
-                <label>Due Date</label><br>
-                <input type="date" name="due_date" value="{{ old('due_date') }}">
-            </p>
+                <label for="due_date">Due Date</label>
+                <input
+                    id="due_date"
+                    type="date"
+                    name="due_date"
+                    value="{{ old('due_date') }}">
 
-            <button type="submit">Create Task</button>
-        </form>
+                <button class="task-button submit-button" type="submit">
+                    Create Task
+                </button>
+            </form>
+        </div>
     </div>
 </x-app-layout>

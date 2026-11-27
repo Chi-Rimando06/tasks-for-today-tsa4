@@ -11,12 +11,6 @@ Route::get('/dashboard', function () {
 
 Route::view('/about', 'pages.about')->name('about');
 
-Route::get('/tasks', [TaskController::class, 'index'])
-    ->name('tasks.index');
-
-Route::get('/tasks/{task}', [TaskController::class, 'show'])
-    ->name('tasks.show');
-
 Route::middleware('auth')->group(function () {
     Route::get('/tasks/create', [TaskController::class, 'create'])
         ->name('tasks.create');
@@ -33,5 +27,11 @@ Route::middleware('auth')->group(function () {
     Route::delete('/tasks/{task}', [TaskController::class, 'destroy'])
         ->name('tasks.destroy');
 });
+
+Route::get('/tasks', [TaskController::class, 'index'])
+    ->name('tasks.index');
+
+Route::get('/tasks/{task}', [TaskController::class, 'show'])
+    ->name('tasks.show');
 
 require __DIR__ . '/auth.php';

@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Laravel POS System</title>
+    <title>POS System</title>
 
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 
@@ -119,7 +119,7 @@
 
 <body>
     <div class="auth-wrapper">
-        <a href="/" class="auth-brand">Laravel POS System</a>
+        <a href="/" class="auth-brand">POS System</a>
 
         <div class="auth-card">
             {{ $slot }}

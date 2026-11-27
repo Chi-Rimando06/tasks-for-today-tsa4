@@ -51,7 +51,7 @@
                     value="{{ old('phone') }}">
 
                 <button type="submit">Save Customer</button>
-                <a href="{{ route('customers.index') }}">Cancel</a>
+                <!-- <a href="{{ route('customers.index') }}">Cancel</a> -->
             </form>
         </div>
     </div>

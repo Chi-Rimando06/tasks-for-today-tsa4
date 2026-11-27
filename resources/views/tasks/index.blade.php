@@ -1,7 +1,7 @@
 <x-app-layout>
     <div class="tfa-page">
         <div style="display: flex; justify-content: space-between; align-items: center;">
-            <h1>Tasks for Today</h1>
+            <h1>Tasks</h1>
 
             @auth
             <a class="task-button" href="{{ route('tasks.create') }}">

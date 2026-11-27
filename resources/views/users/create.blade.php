@@ -51,7 +51,7 @@
                     accept="image/*">
 
                 <button type="submit">Save User</button>
-                <a href="{{ route('users.index') }}">Cancel</a>
+                <!-- <a href="{{ route('users.index') }}">Cancel</a> -->
             </form>
         </div>
     </div>

@@ -1,57 +1,37 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Laravel POS</title>
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-</head>
-
-<body>
-    <div class="container">
-        <header>
-            <h1 class="page-title">POS System Dashboard</h1>
-            @include('partials.nav')
-        </header>
+<x-app-layout>
+    <div class="tfa-page dashboard-page">
 
         @if (session('success'))
-        <div class="success-message">
+        <div class="login-success">
             {{ session('success') }}
         </div>
         @endif
 
-        <div class="card dashboard-card">
-            <h2>Welcome to the POS Management Dashboard</h2>
+        <img
+            src="{{ asset('images/hi.gif') }}"
+            alt="Welcome animation"
+            class="dashboard-gif">
 
-            <p>
-                Use this dashboard as the central starting point for managing
-                customer and user records in the Laravel POS application.
-            </p>
+        <div class="dashboard-grid">
+            <div class="tfa-card">
+                <h2>Task Management</h2>
+                <p>This is where you create, update, view, and archive your tasks.</p>
 
-            <div class="dashboard-grid">
-                <div>
-                    <h3>Customer Management</h3>
-                    <p>View, create, and edit customer information.</p>
-                    <a href="{{ route('customers.index') }}">
-                        Open Customers
-                    </a>
-                </div>
+                <a class="task-button" href="{{ route('tasks.index') }}">
+                    Open Tasks
+                </a>
+            </div>
 
-                <div>
-                    <h3>User Management</h3>
-                    <p>Manage usernames, names, and avatar images.</p>
-                    <a href="{{ route('users.index') }}">
-                        Open Users
-                    </a>
-                </div>
+            <div class="tfa-card">
+                <h2>Completed Task Notifications</h2>
+                <p>
+                    An email notification is generated when a task is marked as done.
+                </p>
+
+                <a class="task-button" href="{{ route('tasks.create') }}">
+                    Create New Task
+                </a>
             </div>
         </div>
     </div>
-
-    <footer>
-        &copy; 2026 Chi | Chiriemie Keith G. Rimando | TC37
-    </footer>
-</body>
-
-</html>
+</x-app-layout>
