@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'task_notification_email' => env(
+        'TASK_NOTIFICATION_EMAIL',
+        env('MAIL_FROM_ADDRESS')
+    ),
+
 ];

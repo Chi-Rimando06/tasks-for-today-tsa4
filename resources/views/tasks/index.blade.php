@@ -1,39 +1,75 @@
-<!DOCTYPE html>
-<html lang="en">
+<x-app-layout>
+    <div class="tfa-page">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h1>Tasks for Today</h1>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+            @auth
+            <a class="task-button" href="{{ route('tasks.create') }}">
+                Create Task
+            </a>
+            @endauth
+        </div>
 
-    <title>My Tasks</title>
+        @if (session('success'))
+        <p style="color: green; font-weight: bold;">
+            {{ session('success') }}
+        </p>
+        @endif
 
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-</head>
+        <div class="tfa-card">
+            @if ($tasks->isEmpty())
+            <p>No active tasks available.</p>
+            @else
+            <table class="task-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Status</th>
+                        <th>Priority</th>
+                        <th>Due Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
 
-<body>
-    <h1>My Tasks</h1>
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Task Title</th>
-                <th>Status</th>
-            </tr>
-        </thead>
-        <tbody>
-            @forelse ($tasks as $task)
-            <tr>
-                <td>{{ $task->id }}</td>
-                <td>{{ $task->title }}</td>
-                <td>{{ ucfirst($task->status) }}</td>
-            </tr>
-            @empty
-            <tr>
-                <td colspan="3">No tasks found.</td>
-            </tr>
-            @endforelse
-        </tbody>
-    </table>
-</body>
+                <tbody>
+                    @foreach ($tasks as $task)
+                    <tr>
+                        <td>{{ $task->title }}</td>
+                        <td>
+                            {{ ucfirst(str_replace('_', ' ', $task->status)) }}
+                        </td>
+                        <td>{{ ucfirst($task->priority) }}</td>
+                        <td>
+                            {{ $task->due_date?->format('Y-m-d') ?? 'No date' }}
+                        </td>
+                        <td class="task-actions">
+                            <a href="{{ route('tasks.show', $task) }}">
+                                View
+                            </a>
 
-</html>
+                            @auth
+                            <a href="{{ route('tasks.edit', $task) }}">
+                                Edit
+                            </a>
+
+                            <form
+                                method="POST"
+                                action="{{ route('tasks.destroy', $task) }}"
+                                style="display: inline;">
+                                @csrf
+                                @method('DELETE')
+
+                                <button class="task-button" type="submit">
+                                    Archive
+                                </button>
+                            </form>
+                            @endauth
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+            @endif
+        </div>
+    </div>
+</x-app-layout>

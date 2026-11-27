@@ -1,3 +1,78 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.tfa-page {
+    max-width: 1000px;
+    margin: 45px auto;
+    padding: 0 25px;
+    color: #941b4c;
+}
+
+.tfa-page h1 {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 25px;
+    color: #941b4c;
+}
+
+.tfa-card {
+    background: #fffaf8;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 8px 8px 0 #941b4c;
+    border: 1px solid #f2c2c2;
+}
+
+.tfa-card h2 {
+    color: #941b4c;
+    margin-bottom: 18px;
+}
+
+.task-actions a,
+.task-button {
+    background: #941b4c;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 15px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.task-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fffaf8;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.task-table th {
+    background: #941b4c;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+.task-table td {
+    padding: 14px;
+    border-bottom: 1px solid #f1bebe;
+    color: #941b4c;
+}
+
+.task-form input,
+.task-form textarea,
+.task-form select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #e4a9a9;
+    border-radius: 8px;
+}
+
+.task-form label {
+    color: #941b4c;
+    font-weight: bold;
+}

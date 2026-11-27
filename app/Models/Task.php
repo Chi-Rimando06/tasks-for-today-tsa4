@@ -6,5 +6,17 @@ use Illuminate\Database\Eloquent\Model;
 
 class Task extends Model
 {
-    protected $fillable = ['title', 'status'];
+    protected $fillable = [
+        'title',
+        'description',
+        'status',
+        'due_date',
+        'priority',
+        'is_archived',
+    ];
+
+    protected $casts = [
+        'due_date' => 'date',
+        'is_archived' => 'boolean',
+    ];
 }

@@ -1,36 +1,37 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\TaskController;
-use App\Http\Controllers\PageController;
-use App\Http\Controllers\CustomerController;
-use App\Http\Controllers\UserController;
-use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\Route;
 
-Route::get('/tasks', [TaskController::class, 'index']);
-
-Route::get('/', [PageController::class, 'home'])
-    ->name('home');
-
-Route::get('/about', [PageController::class, 'about'])
-    ->name('about');
+Route::view('/', 'welcome')->name('home');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+})->middleware('auth')->name('dashboard');
+
+Route::view('/about', 'pages.about')->name('about');
+
+Route::get('/tasks', [TaskController::class, 'index'])
+    ->name('tasks.index');
+
+Route::get('/tasks/{task}', [TaskController::class, 'show'])
+    ->name('tasks.show');
 
 Route::middleware('auth')->group(function () {
-    Route::resource('customers', CustomerController::class);
-    Route::resource('users', UserController::class);
+    Route::get('/tasks/create', [TaskController::class, 'create'])
+        ->name('tasks.create');
 
-    Route::get('/profile', [ProfileController::class, 'edit'])
-        ->name('profile.edit');
+    Route::post('/tasks', [TaskController::class, 'store'])
+        ->name('tasks.store');
 
-    Route::patch('/profile', [ProfileController::class, 'update'])
-        ->name('profile.update');
+    Route::get('/tasks/{task}/edit', [TaskController::class, 'edit'])
+        ->name('tasks.edit');
 
-    Route::delete('/profile', [ProfileController::class, 'destroy'])
-        ->name('profile.destroy');
+    Route::put('/tasks/{task}', [TaskController::class, 'update'])
+        ->name('tasks.update');
+
+    Route::delete('/tasks/{task}', [TaskController::class, 'destroy'])
+        ->name('tasks.destroy');
 });
 
 require __DIR__ . '/auth.php';
