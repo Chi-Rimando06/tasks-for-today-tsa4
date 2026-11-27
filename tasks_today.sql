@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3307
--- Generation Time: Nov 27, 2026 at 02:06 PM
+-- Generation Time: Nov 27, 2026 at 07:32 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `pos_laravel_db`
+-- Database: `tasks_today`
 --
 
 -- --------------------------------------------------------
@@ -59,17 +59,6 @@ CREATE TABLE `customers` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Dumping data for table `customers`
---
-
-INSERT INTO `customers` (`id`, `full_name`, `email`, `phone`, `created_at`, `updated_at`) VALUES
-(1, 'Chiriemie Rimando', 'cgrimando@gmail.com', '09123456789', '2026-10-31 07:13:56', '2026-10-31 07:13:56'),
-(2, 'Ysabelle Castor', 'ysacastor@gmail.com', '09234567890', '2026-10-31 07:13:56', '2026-10-31 07:13:56'),
-(3, 'JM Abringe', 'jmabringe@gmail.com', '09345678901', '2026-10-31 07:13:56', '2026-10-31 07:13:56'),
-(4, 'Angela Gatbonton ', 'agatbonton05@gmail.com', '09456789012', '2026-10-31 07:13:56', '2026-10-31 07:13:56'),
-(5, 'Hardwinn Magdaraog', 'hmagdaraog01@gmail.com', '09567890123', '2026-10-31 07:13:56', '2026-10-31 07:13:56');
 
 -- --------------------------------------------------------
 
@@ -144,8 +133,9 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (3, '0001_01_01_000002_create_jobs_table', 1),
 (4, '2026_10_31_120826_create_tasks_table', 1),
 (5, '2026_10_31_141733_create_customers_table', 1),
-(6, '2026_11_12_115327_add_avatar_to_users_table', 2),
-(7, '2026_11_19_112041_add_authentication_fields_to_users_table', 2);
+(6, '2026_11_12_115327_add_avatar_to_users_table', 1),
+(7, '2026_11_19_112041_add_authentication_fields_to_users_table', 1),
+(8, '2026_11_27_152407_add_task_fields_to_tasks_table', 1);
 
 -- --------------------------------------------------------
 
@@ -179,7 +169,7 @@ CREATE TABLE `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-('EmC66FmFPma8bQDCIxdVRZIkep1ogqfitdfNOXYp', 7, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiSTBxQlU4blF6Z1drRkhXSUFkc1dnWnNtbnViaXJqZmNza24zWUd6dSI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7czo0OiJob21lIjt9czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6NztzOjE3OiJwYXNzd29yZF9oYXNoX3dlYiI7czo2NDoiMjZkNTliNjE4ZGNiYjk2NTRiZTc4MWUyOGQ0MTEzOWY4NDVjNzRkNDBiZGJmYjRmNmEzMDE2ZWQ3ODU3MzE5OSI7fQ==', 1795784153);
+('hHEHhUmXp7CtkDXIz3cf8cIZolfEFMTdBbHynLXO', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiaXZPM2RwaFZ6cVFpOUJLc0JncldvNnpZVXQ5bFJQYU9JVHBKcUVyTiI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6Mjc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC90YXNrcyI7czo1OiJyb3V0ZSI7czoxMToidGFza3MuaW5kZXgiO31zOjUwOiJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI7aToxO3M6MTc6InBhc3N3b3JkX2hhc2hfd2ViIjtzOjY0OiIxNWMyOGE3ODUxYzNkZWVhNmQwMWI3ODFmZmYzMjdmYTQzNDgwMWU1YWU3Mjc2YTY4M2ExNDY5N2ZhNzdmMTc2Ijt9', 1795803828);
 
 -- --------------------------------------------------------
 
@@ -190,10 +180,21 @@ INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, 
 CREATE TABLE `tasks` (
   `id` bigint(20) UNSIGNED NOT NULL,
   `title` varchar(255) NOT NULL,
+  `description` text DEFAULT NULL,
+  `due_date` date DEFAULT NULL,
+  `priority` varchar(255) NOT NULL DEFAULT 'medium',
   `status` varchar(255) NOT NULL DEFAULT 'pending',
+  `is_archived` tinyint(1) NOT NULL DEFAULT 0,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `tasks`
+--
+
+INSERT INTO `tasks` (`id`, `title`, `description`, `due_date`, `priority`, `status`, `is_archived`, `created_at`, `updated_at`) VALUES
+(1, 'Prepare TSA4 Screenshot Documentation', 'Capture the dashboard, task list, CRUD forms, authentication pages, and email notification for the TSA4 submission.', '2026-11-28', 'high', 'done', 1, '2026-11-27 10:07:58', '2026-11-27 10:19:56');
 
 -- --------------------------------------------------------
 
@@ -219,13 +220,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `username`, `full_name`, `created_at`, `updated_at`, `avatar`, `name`, `email`, `password`, `remember_token`) VALUES
-(1, 'admin_chi', 'Chiriemie Rimando', '2026-10-31 07:13:56', '2026-10-31 07:13:56', NULL, NULL, NULL, NULL, NULL),
-(2, 'cashier_ace', 'Ace Santos', '2026-10-31 07:13:56', '2026-10-31 07:13:56', NULL, NULL, NULL, NULL, NULL),
-(3, 'staff_emina', 'Emina Pascual', '2026-10-31 07:13:56', '2026-10-31 07:13:56', NULL, NULL, NULL, NULL, NULL),
-(4, 'staff_alezz', 'Alezzandra Gregorio', '2026-10-31 07:13:56', '2026-10-31 07:13:56', NULL, NULL, NULL, NULL, NULL),
-(5, 'staff_zild', 'Zildjian Zipagan', '2026-10-31 07:13:56', '2026-10-31 07:13:56', NULL, NULL, NULL, NULL, NULL),
-(6, 'kitty19', 'Kitty Huneed', '2026-11-27 03:28:16', '2026-11-27 04:54:57', NULL, 'Kitty', 'kitty19@gmail.com', '$2y$12$t5c6eA74TznE1FX4DI7tje1dEg/hcLbe2KtjCOaKCRTtDguphT17y', NULL),
-(7, 'ricfrias', 'Ric Frias', '2026-11-27 04:27:34', '2026-11-27 04:54:39', 'avatars/avatar_6b097c532df77.jpg', 'ric_frias', 'ricfrias@gmail.com', '$2y$12$/t3iddaBZ7xqC0nMI.JRE.Ano/2/MMbkQWpKkdDNeKIoDs1buGify', 'xbjizf0tzMEjLxZI0QATC8SsInVuy1pZnowHTTsutdS0qL93bgVvlkEYOnuL');
+(1, 'ricfrias', 'ric_frias', '2026-11-27 10:03:06', '2026-11-27 10:03:06', NULL, 'ric_frias', 'ricfrias@gmail.com', '$2y$12$RnN8K9/y0eaw8mlsOu4BFOutvH0/cpfAh92YRyNLwKZf23e4c26xW', NULL);
 
 --
 -- Indexes for dumped tables
@@ -311,7 +306,7 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `customers`
 --
 ALTER TABLE `customers`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `failed_jobs`
@@ -329,19 +324,19 @@ ALTER TABLE `jobs`
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `tasks`
 --
 ALTER TABLE `tasks`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

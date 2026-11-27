@@ -351,3 +351,55 @@
     text-align: center;
     box-sizing: border-box;
 }
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.action-buttons form {
+    margin: 0;
+}
+
+.action-buttons a,
+.action-buttons button {
+    display: inline-block;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 18px;
+    background: #a51d52;
+    color: white;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.action-buttons a:hover,
+.action-buttons button:hover {
+    background: #f1c928;
+    color: #941b4c;
+    box-shadow: 0 3px 7px rgba(148, 27, 76, 0.3);
+}
+
+.task-details {
+    max-width: 800px;
+}
+
+.task-details h2 {
+    margin-bottom: 25px;
+    color: #941b4c;
+}
+
+.task-details p {
+    margin: 16px 0;
+    line-height: 1.6;
+}
+
+.detail-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+}

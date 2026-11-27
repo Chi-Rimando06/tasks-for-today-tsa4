@@ -43,27 +43,28 @@
                             {{ $task->due_date?->format('Y-m-d') ?? 'No date' }}
                         </td>
                         <td class="task-actions">
-                            <a href="{{ route('tasks.show', $task) }}">
-                                View
-                            </a>
+                            <div class="action-buttons">
+                                <a href="{{ route('tasks.show', $task) }}">
+                                    View
+                                </a>
 
-                            @auth
-                            <a href="{{ route('tasks.edit', $task) }}">
-                                Edit
-                            </a>
+                                @auth
+                                <a href="{{ route('tasks.edit', $task) }}">
+                                    Edit
+                                </a>
 
-                            <form
-                                method="POST"
-                                action="{{ route('tasks.destroy', $task) }}"
-                                style="display: inline;">
-                                @csrf
-                                @method('DELETE')
+                                <form
+                                    method="POST"
+                                    action="{{ route('tasks.destroy', $task) }}">
+                                    @csrf
+                                    @method('DELETE')
 
-                                <button class="task-button" type="submit">
-                                    Archive
-                                </button>
-                            </form>
-                            @endauth
+                                    <button type="submit">
+                                        Archive
+                                    </button>
+                                </form>
+                                @endauth
+                            </div>
                         </td>
                     </tr>
                     @endforeach

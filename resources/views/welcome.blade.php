@@ -1,23 +1,16 @@
 <x-app-layout>
     <div class="tfa-page">
-        <h1>Tasks for Today</h1>
+        <h1>Welcome to Tasks for Today</h1>
 
         <div class="tfa-card">
-            <h2>Welcome to Tasks for Today</h2>
-
             <p>
-                This Laravel application helps users create, update, monitor,
-                and archive daily tasks.
+                Welcome to Tasks for Today, a Laravel-based task management system.
             </p>
 
             <p>
-                When a task is marked as done, the system generates an email
-                notification using Laravel's mail system.
+                Visitors can view the task list and project information.
+                Registered users can log in to manage tasks.
             </p>
-
-            <a class="task-button" href="{{ route('tasks.index') }}">
-                View Tasks
-            </a>
         </div>
     </div>
 </x-app-layout>
